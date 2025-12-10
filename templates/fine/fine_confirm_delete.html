@@ -1,0 +1,12 @@
+{% extends 'fine/base.html' %}
+{% block title %}Delete Fine{% endblock %}
+{% block content %}
+<div class="card card-custom p-4 text-center">
+    <h4 class="text-danger">Are you sure you want to delete "{{ fine.title }}"?</h4>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'fine_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

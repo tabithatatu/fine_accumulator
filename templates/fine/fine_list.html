@@ -1,0 +1,71 @@
+{% extends 'fine/base.html' %}
+{% block title %}My Fines{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary-shade">My Fines</h2>
+        <a href="{% url 'fine_create' %}" class="btn btn-orange">+ Add Fine</a>
+    </div>
+
+    {% if fines %}
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Due Date</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fine in fines %}
+                <tr>
+                    <td>{{ fine.title }}</td>
+                    <td>${{ fine.amount }}</td>
+                    <td>{{ fine.due_date|date:"M d, Y" }}</td>
+                    <td>
+                        {% if fine.status == 'Paid' %}
+                            <span class="badge bg-success">{{ fine.status }}</span>
+                        {% elif fine.status == 'Overdue' %}
+                            <span class="badge bg-danger">{{ fine.status }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ fine.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{% url 'fine_detail' fine.id %}" class="btn btn-info btn-sm me-1">View</a>
+                        <a href="{% url 'fine_edit' fine.id %}" class="btn btn-primary btn-sm me-1">Edit</a>
+                        <form action="{% url 'fine_delete' fine.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this fine?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        You have no fines yet. Click <a href="{% url 'fine_create' %}">here</a> to add one.
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.btn-orange {
+    background-color: #ff7f50;
+    color: white;
+}
+.btn-orange:hover {
+    background-color: #e66b3c;
+    color: white;
+}
+.text-primary-shade {
+    color: #0d6efd;
+}
+</style>
+{% endblock %}

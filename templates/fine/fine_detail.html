@@ -1,0 +1,24 @@
+{% extends 'fine/base.html' %}
+{% block title %}Fine Details{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-primary-shade mb-4">Fine Details</h3>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Title:</strong> {{ fine.title }}</li>
+            <li class="list-group-item"><strong>Description:</strong> {{ fine.description }}</li>
+            <li class="list-group-item"><strong>Amount:</strong> {{ fine.amount }}</li>
+            <li class="list-group-item"><strong>Due Date:</strong> {{ fine.due_date }}</li>
+            <li class="list-group-item"><strong>Status:</strong> 
+                <span class="{% if fine.status == 'Pending' %}text-warning{% elif fine.status == 'Paid' %}text-success{% else %}text-muted{% endif %}">
+                    {{ fine.status }}
+                </span>
+            </li>
+        </ul>
+        <div class="mt-4">
+            <a href="{% url 'fine_list' %}" class="btn btn-secondary">Back to Fines</a>
+            <a href="{% url 'fine_edit' fine.id %}" class="btn btn-primary">Edit Fine</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
